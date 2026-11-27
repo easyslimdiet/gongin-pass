@@ -1,0 +1,127 @@
+/* 공인중개사 합격 앱 화면 모양: 밝은 바탕, 위 제목줄, 아래 아이콘 탭 */
+* { box-sizing: border-box; }
+:root { --ink: #191f28; --sub: #6b7684; --line: #e5e8eb; --bg: #f2f4f6; --brand: #5b3df5; --soft: #efecfe; }
+html, body { height: 100%; overflow: hidden; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; font-size: 16px; }
+#app { position: fixed; top: 0; bottom: 0; left: 0; right: 0; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; background: var(--bg); }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 28px; }
+.scroll > * { flex: none; }
+h1 { margin: 0; font-size: 20px; }
+h2 { margin: 0; font-size: 14px; color: var(--sub); padding: 14px 16px 6px; }
+p { margin: 6px 0; line-height: 1.65; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; border-radius: 14px; min-height: 48px; padding: 10px 14px; background: #e9ecef; }
+button.main { background: var(--brand); color: #fff; font-weight: 800; }
+button.big { min-height: 60px; font-size: 18px; }
+button.plain { background: transparent; text-decoration: underline; color: var(--sub); }
+.ico { display: inline-grid; place-items: center; width: 24px; height: 24px; }
+.ico svg { width: 100%; height: 100%; }
+
+.appbar, .bar { flex: none; display: flex; align-items: center; gap: 8px; background: #fff; border-bottom: 1px solid var(--line); padding: calc(env(safe-area-inset-top) + 8px) 14px 8px; min-height: calc(env(safe-area-inset-top) + 56px); }
+.appbar h1 { flex: 1; }
+.appbar .logo { background: transparent; padding: 0; min-width: 40px; min-height: 40px; }
+.appbar .logo { flex: none; }
+.appbar .logo img { display: block; width: 32px; height: 32px; border-radius: 8px; }
+.appbar .back { background: transparent; padding: 0; min-width: 40px; min-height: 40px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--soft); color: var(--brand); font-weight: 800; font-size: 14px; border-radius: 99px; padding: 5px 12px; }
+.chip .ico { width: 16px; height: 16px; }
+.bar { justify-content: space-between; }
+.bar button { min-height: 38px; padding: 6px 12px; font-size: 14px; }
+.bar span { color: #e11d48; font-size: 16px; white-space: nowrap; }
+
+.tabs { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); background: #fff; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 100px 0 #fff; }
+.tabs button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; background: transparent; border-radius: 0; padding: 8px 0 6px; min-height: 60px; font-size: 12px; color: #8b95a1; }
+.tabs button.on { color: var(--brand); font-weight: 800; }
+.tabs .ico { width: 26px; height: 26px; }
+.badge { position: absolute; top: 4px; right: calc(50% - 24px); min-width: 18px; border-radius: 99px; background: #e11d48; color: #fff; font-style: normal; font-size: 12px; line-height: 18px; padding: 0 5px; }
+
+.card { background: #fff; border-radius: 18px; padding: 16px; }
+.row { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.row span { color: var(--brand); font-weight: 800; }
+progress { width: 100%; height: 8px; appearance: none; -webkit-appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: #e9ecef; }
+progress::-webkit-progress-bar { background: #e9ecef; }
+progress::-webkit-progress-value { background: var(--brand); border-radius: 99px; }
+progress::-moz-progress-bar { background: var(--brand); }
+progress.low::-webkit-progress-value { background: #ef4444; }
+.often { margin: 8px 0 0; font-size: 14px; color: var(--sub); }
+.note { font-size: 12px; color: var(--sub); }
+.empty { text-align: center; color: var(--sub); }
+
+.hero { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; text-align: left; width: 100%; background: linear-gradient(135deg, #5b3df5, #8b5cf6); color: #fff; border-radius: 20px; padding: 16px; }
+.hero h1 { font-size: 24px; }
+.hero-pic svg { display: block; width: 100%; height: auto; }
+.hero-info p { margin: 4px 0; font-size: 14px; }
+.hero progress, .hero progress::-webkit-progress-bar { background: rgba(255, 255, 255, .3); }
+.hero progress::-webkit-progress-value { background: #fde047; }
+
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; background: #fff; border-radius: 18px; padding: 16px; text-align: left; min-width: 0; }
+.tile .ico { width: 40px; height: 40px; padding: 8px; border-radius: 12px; }
+.tile small { color: var(--sub); font-size: 14px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile.boss .ico { background: #ffe4e6; color: #e11d48; }
+.tile.real .ico { background: #e0f2fe; color: #0369a1; }
+.tile.weak .ico { background: #fef3c7; color: #b45309; }
+.tile.plan .ico { background: #dcfce7; color: #15803d; }
+
+.list { background: #fff; border-radius: 18px; overflow: hidden; }
+.listrow { display: flex; align-items: center; gap: 12px; width: 100%; background: #fff; border-radius: 0; text-align: left; padding: 12px 16px; }
+.listrow:active { background: var(--bg); }
+.avatar { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 20px; color: #fff; font-weight: 800; font-size: 16px; }
+.a-intro { background: #f97316; } .a-civil { background: #3b82f6; } .a-broker { background: #10b981; }
+.a-public { background: #8b5cf6; } .a-register { background: #ec4899; } .a-tax { background: #64748b; }
+.grow { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.grow small { color: var(--sub); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.count { font-size: 14px; color: var(--sub); white-space: nowrap; }
+.map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+.map .node { display: grid; padding: 6px 0; border-radius: 50%; aspect-ratio: 1; align-content: center; min-height: 0; background: var(--soft); color: var(--brand); }
+.map .node small { font-size: 9px; }
+.map .node.clear { background: #16a34a; color: #fff; }
+.wrongcard small { color: var(--sub); font-size: 14px; display: block; margin-bottom: 4px; }
+
+.intro { text-align: center; padding: 36px 20px; font-size: 18px; margin-top: env(safe-area-inset-top); }
+.wait { text-align: center; padding: 60px 0; }
+.stem, .option { background: #fff; color: #111; border-radius: 16px; padding: 12px 10px; }
+.stem { border: 3px solid var(--brand); }
+img { display: block; width: 100%; height: auto; }
+.option { display: grid; gap: 6px; border: 3px solid transparent; text-align: left; width: 100%; }
+button.option { background: #fff; }
+.option b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 16px; }
+.option.right { border-color: #16a34a; background: #dcfce7; }
+.option.wrong { border-color: #dc2626; background: #fee2e2; }
+.option.right img, .option.wrong img { mix-blend-mode: multiply; }
+.words { display: block; margin: 0; font-size: 20px; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
+.about { display: block; font-size: 14px; line-height: 1.4; color: var(--sub); }
+.stem small { display: block; font-size: 14px; color: var(--sub); margin-bottom: 4px; }
+.stem .words { font-weight: 700; }
+.stem .words.given { font-weight: 400; white-space: pre-line; border: 1px solid #94a3b8; border-radius: 10px; padding: 8px; margin-top: 10px; }
+.tag { text-align: center; color: #15803d; font-weight: 800; margin: 0; }
+
+/* 아이폰 홈 화면 앱에서 화면 아래에 틈이 생겨도 같은 색으로 덮는다 */
+footer { flex: none; display: grid; gap: 8px; padding: 10px 14px calc(env(safe-area-inset-bottom) + 12px); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 100px 0 #fff; }
+footer.good { background: #dcfce7; box-shadow: 0 100px 0 #dcfce7; }
+footer.bad { background: #fee2e2; box-shadow: 0 100px 0 #fee2e2; }
+.msg { margin: 0; text-align: center; font-weight: 800; }
+.keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.keys .key { min-height: 58px; font-size: 24px; font-weight: 800; padding: 0; }
+.keys .key.right { background: #22c55e; color: #fff; }
+.keys .key.wrong { background: #ef4444; color: #fff; }
+
+.result { text-align: center; padding: 34px 20px; }
+.stars { font-size: 52px; color: #f59e0b; letter-spacing: 6px; }
+.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 20px); transform: translateX(-50%); background: #191f28; color: #fff; padding: 10px 16px; border-radius: 12px; white-space: nowrap; }
+.card.now { outline: 3px solid var(--brand); }
+.skill { margin-top: 12px; }
+.skill .row { margin-bottom: 4px; }
+.good-box { border: 2px solid #22c55e; }
+.bad-box { border: 2px solid #ef4444; }
+.forms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.forms figure { margin: 0; text-align: center; font-size: 12px; }
+.forms figure.locked { filter: grayscale(1); opacity: .35; }
+.levelup { text-align: center; background: #facc15; }
+.levelup .hero-pic { width: 140px; margin: 0 auto; }
+button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(91, 61, 245, .2); }
+button:active { filter: brightness(.9); }
+/* 문의·건의 */
+.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kinds button.on { background: var(--brand); color: #fff; font-weight: 800; }
+.write { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; resize: vertical; }
+.listrow.ask > .ico { color: var(--brand); }
